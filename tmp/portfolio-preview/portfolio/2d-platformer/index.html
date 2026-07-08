@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2D Platformer</title>
+  <style>
+    body {
+      margin: 0;
+      color: #172026;
+      background: #f6f8f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .preview-header,
+    .preview-footer {
+      background: #ffffff;
+      border-bottom: 1px solid #d9e2e7;
+    }
+    .preview-header-inner,
+    .preview-footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .preview-brand {
+      color: #172026;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .preview-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .preview-nav a {
+      color: #344854;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .preview-footer {
+      border-top: 1px solid #d9e2e7;
+      border-bottom: 0;
+    }
+    .preview-footer-inner {
+      color: #5d6b75;
+      font-size: 0.9rem;
+    }
+    :root {
+    --portfolio-ink: #172026;
+    --portfolio-muted: #5d6b75;
+    --portfolio-line: #d9e2e7;
+    --portfolio-paper: #f6f8f6;
+    --portfolio-panel: #ffffff;
+    --portfolio-blue: #1d6f9f;
+    --portfolio-green: #23745b;
+    --portfolio-red: #a63f3f;
+    --portfolio-gold: #9f6b1d;
+  }
+
+  .portfolio-shell {
+    color: var(--portfolio-ink);
+    background: var(--portfolio-paper);
+  }
+
+  .portfolio-hero {
+    padding: 72px 0 44px;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: #eef5f4;
+  }
+
+  .portfolio-wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .portfolio-kicker {
+    margin: 0 0 12px;
+    color: var(--portfolio-blue);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .portfolio-title {
+    max-width: 880px;
+    margin: 0;
+    font-size: 4.2rem;
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+
+  .portfolio-lead {
+    max-width: 760px;
+    margin: 22px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .portfolio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #fff;
+    color: #30404a;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .portfolio-band {
+    padding: 54px 0;
+    border-bottom: 1px solid var(--portfolio-line);
+  }
+
+  .portfolio-nav-band {
+    padding: 18px 0;
+    background: #fff;
+  }
+
+  .portfolio-band h2 {
+    margin: 0 0 20px;
+    font-size: 1.65rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .portfolio-band h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .portfolio-card {
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-card p,
+  .portfolio-card li,
+  .portfolio-copy p,
+  .portfolio-copy li {
+    color: var(--portfolio-muted);
+    line-height: 1.75;
+  }
+
+  .portfolio-card ul,
+  .portfolio-copy ul {
+    margin: 10px 0 0;
+    padding-left: 1.15rem;
+  }
+
+  .portfolio-project-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .portfolio-project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-project-row p {
+    margin: 6px 0 0;
+    color: var(--portfolio-muted);
+    line-height: 1.65;
+  }
+
+  .portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--portfolio-blue);
+    border-radius: 6px;
+    color: var(--portfolio-blue);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .portfolio-actions,
+  .portfolio-links,
+  .portfolio-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .portfolio-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #f7fafb;
+    color: #2f4652;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .portfolio-link.secondary {
+    border-color: var(--portfolio-line);
+    color: var(--portfolio-ink);
+    background: #fff;
+  }
+
+  .portfolio-small {
+    margin: 8px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-file-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-file-list li {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #edf3f5;
+    color: #32424a;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .portfolio-aside {
+    position: sticky;
+    top: 20px;
+    padding: 20px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-aside dl {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .portfolio-aside dt {
+    color: var(--portfolio-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .portfolio-aside dd {
+    margin: 2px 0 0;
+    color: var(--portfolio-ink);
+    font-weight: 700;
+  }
+
+  .portfolio-flow {
+    display: grid;
+    gap: 18px;
+  }
+
+  .portfolio-step {
+    padding: 22px;
+    border-left: 5px solid var(--portfolio-blue);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-step.problem { border-left-color: var(--portfolio-red); }
+  .portfolio-step.constraint { border-left-color: var(--portfolio-gold); }
+  .portfolio-step.design { border-left-color: var(--portfolio-blue); }
+  .portfolio-step.implementation { border-left-color: var(--portfolio-green); }
+
+  .portfolio-code {
+    overflow-x: auto;
+    margin: 14px 0 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: #15212a;
+    color: #e9f2f2;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-placeholder {
+    display: grid;
+    min-height: 220px;
+    place-items: center;
+    padding: 22px;
+    border: 1px dashed #9bb0ba;
+    border-radius: 8px;
+    background: #eef4f2;
+    color: #52666f;
+    text-align: center;
+  }
+
+  .portfolio-placeholder strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--portfolio-ink);
+  }
+
+  .portfolio-note {
+    padding: 18px 20px;
+    border-radius: 8px;
+    background: #fff7e8;
+    color: #594222;
+  }
+
+  @media (max-width: 820px) {
+    .portfolio-detail-layout,
+    .portfolio-project-row {
+      grid-template-columns: 1fr;
+    }
+
+    .portfolio-aside {
+      position: static;
+    }
+
+    .portfolio-hero {
+      padding-top: 46px;
+    }
+
+    .portfolio-title {
+      font-size: 2.4rem;
+    }
+  }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <div class="preview-header-inner">
+      <a class="preview-brand" href="/portfolio/">조현호 Portfolio Preview</a>
+      <nav class="preview-nav" aria-label="Preview navigation">
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/portfolio/nunbora/">NUNBORA</a>
+        <a href="/portfolio/zerosugar-rune/">Zerosugar Rune</a>
+        <a href="/portfolio/2d-platformer/">2D Platformer</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-shell">
+
+
+<section class="portfolio-hero">
+  <div class="portfolio-wrap">
+    <p class="portfolio-kicker">2025 여름 · 개인 학습 프로젝트</p>
+    <h1 class="portfolio-title">2D Platformer</h1>
+    <p class="portfolio-lead">
+      개인 학습 프로젝트에서 플레이어 이동, 공격, 체력, 적 피격, 스테이지 전환, UI 표시를 분리해 구현하며 Unity/C# 게임 루프의 기초를 확인했다.
+    </p>
+    <ul class="portfolio-meta">
+      <li class="portfolio-pill">플레이어 이동/공격/체력/UI/게임 루프 확장</li>
+      
+      <li class="portfolio-pill">Unity</li>
+      
+      <li class="portfolio-pill">C#</li>
+      
+      <li class="portfolio-pill">Input System</li>
+      
+      <li class="portfolio-pill">2D Physics</li>
+      
+    </ul>
+    <div class="portfolio-actions">
+      <a class="portfolio-link" href="https://github.com/chohyeonho/2D-Platformer-2025-Summer" rel="noopener">GitHub</a>
+      <a class="portfolio-link secondary" href="/portfolio/">목록</a>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-band portfolio-nav-band">
+  <div class="portfolio-wrap">
+    <ul class="portfolio-toc">
+      <li><a href="#highlights">하이라이트</a></li>
+      <li><a href="#problem">문제</a></li>
+      <li><a href="#design">설계</a></li>
+      <li><a href="#implementation">구현 세부</a></li>
+      <li><a href="#verification">검증</a></li>
+      <li><a href="#evidence">근거 파일</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap portfolio-detail-layout">
+    <div class="portfolio-flow">
+      <article class="portfolio-card" id="highlights">
+        <h2>핵심 하이라이트</h2>
+        <div class="portfolio-grid">
+          <div>
+            <h3>상태를 먼저 나눔</h3>
+            <p>
+              <code>PlayerState</code>를 <code>Idle</code>, <code>Move</code>, <code>Jump</code>, <code>Fall</code>로
+              나누고, <code>Update</code>에서 현재 상태별 함수를 호출했습니다. 작은 프로젝트에서 상태 분리 감각을 익힌 출발점입니다.
+            </p>
+          </div>
+          <div>
+            <h3>공격 유효 프레임</h3>
+            <p>
+              공격은 버튼 입력 즉시 데미지를 넣지 않고, 애니메이션과 연결된 <code>ShouldBeDamaging</code> 동안만
+              <code>Physics2D.CircleCastAll</code>로 적을 검사했습니다.
+            </p>
+          </div>
+          <div>
+            <h3>이벤트로 반응 분리</h3>
+            <p>
+              점프, 아이템 획득, 적 피격, 클리어 같은 반응은 <code>PlayerEvents</code>와 <code>EnemyEvents</code>로
+              분리해 UI와 사운드가 플레이어 로직에 직접 붙지 않게 했습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="portfolio-step problem" id="problem">
+        <h2>문제</h2>
+        <p>
+          개인 학습 단계에서는 기능을 빨리 붙이는 것보다, 플레이어 이동과 공격, 피격, UI 반응이 서로 어디까지
+          책임지는지 분리하는 연습이 필요했습니다. 작은 프로젝트라도 루프가 섞이면 다음 기능을 붙일 때 수정 범위가 커졌습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step constraint">
+        <h2>원인과 제약</h2>
+        <p>
+          이동, 점프, 낙하, 공격, 체력, 적 피격, 스테이지 전환이 한 스크립트에 모이면 디버깅이 어려워집니다.
+          그래서 입력과 상태, 공격 데이터, UI 갱신을 나누고, 이벤트로 필요한 반응을 연결하는 방향을 실험했습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step design" id="design">
+        <h2>설계 선택</h2>
+        <p>
+          플레이어 상태는 명시적인 흐름으로 관리하고, 공격은 플레이어 조작과 무기 데이터를 분리했습니다.
+          체력과 UI 반응은 이벤트를 통해 연결해, 핵심 플레이 로직이 표시 코드에 직접 의존하지 않도록 구성했습니다.
+        </p>
+        <pre class="portfolio-code"><code>PlayerController -> movement state flow
+PlayerAttack -> attack trigger and timing
+WeaponController / WeaponData -> attack data
+PlayerEvents / EnemyEvents -> UI, sound, hit feedback</code></pre>
+      </article>
+
+      <article class="portfolio-step implementation" id="implementation">
+        <h2>구현</h2>
+        <ul>
+          <li>Idle, Move, Jump, Fall 상태를 기준으로 플레이어 움직임을 분리했습니다.</li>
+          <li>공격 입력과 무기 데이터를 나누어 공격 범위와 타이밍을 조정하기 쉽게 만들었습니다.</li>
+          <li>플레이어와 적 이벤트를 통해 피격 반응, UI 표시, 사운드 연결 지점을 분리했습니다.</li>
+          <li>GameManager, UIManager, InputManager로 루프와 표시 책임을 나눴습니다.</li>
+        </ul>
+      </article>
+
+      <article class="portfolio-step implementation">
+        <h2>구현 세부</h2>
+        <ul>
+          <li><code>CheckGrounded</code>는 양발 위치에서 아래 방향 raycast를 쏴 착지 여부를 확인했습니다.</li>
+          <li>적 위에서 떨어질 때는 stomp 공격으로 점수를 주고, 그렇지 않으면 플레이어 데미지로 처리했습니다.</li>
+          <li><code>iDamageables</code> 리스트로 한 번의 공격 유효 구간에서 같은 적이 여러 번 맞지 않게 했습니다.</li>
+          <li><code>WeaponData</code>를 ScriptableObject로 두어 데미지, 범위, 공격 딜레이, 이펙트를 데이터로 분리했습니다.</li>
+          <li><code>GameManager.NextStage</code>는 <code>Stage_0</code>, <code>Stage_1</code> 같은 씬 이름 규칙을 기준으로 다음 스테이지를 로드했습니다.</li>
+        </ul>
+      </article>
+
+      <article class="portfolio-step" id="verification">
+        <h2>검증과 결과</h2>
+        <p>
+          이 프로젝트는 대표 프로젝트보다 작은 비중으로 둡니다. 다만 이후 팀 프로젝트에서 상태 흐름과 책임 분리를
+          설명할 때, 개인 학습에서 시작해 더 복잡한 시스템으로 확장했다는 성장 근거가 됩니다.
+        </p>
+        <ul>
+          <li>공격 GIF는 공격 애니메이션, hit effect, 중복 피격 방지 흐름을 보여주면 좋습니다.</li>
+          <li>FSM 캡처는 점프 후 낙하, 착지 후 Idle 복귀가 드러나게 찍으면 좋습니다.</li>
+          <li>스테이지 클리어 루프 캡처는 Finish 트리거와 다음 씬 로드 흐름을 보여주면 충분합니다.</li>
+        </ul>
+        <div class="portfolio-placeholder">
+          <div>
+            <strong>캡처 필요</strong>
+            attack_fsm.gif, stage_clear_loop.gif
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="portfolio-aside">
+      <dl>
+        <div>
+          <dt>Role</dt>
+          <dd>플레이어 이동/공격/체력/UI/게임 루프 확장</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Unity, C#, Input System, 2D Physics</dd>
+        </div>
+        <div>
+          <dt>Highlights</dt>
+          <dd>
+            <ul>
+              
+              <li>Idle, Move, Jump, Fall 흐름을 명시적인 상태 전환으로 관리.</li>
+              
+              <li>PlayerAttack, WeaponController, WeaponData로 공격 데이터를 분리.</li>
+              
+              <li>PlayerEvents와 EnemyEvents로 UI/사운드/피격 반응 연결.</li>
+              
+              <li>GameManager, UIManager, InputManager로 루프와 표시 책임 분리.</li>
+              
+            </ul>
+          </dd>
+        </div>
+        <div id="evidence">
+          <dt>Evidence Files</dt>
+          <dd>
+            <ul class="portfolio-file-list">
+              
+              <li>past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerController.cs</li>
+              
+              <li>past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerAttack.cs</li>
+              
+              <li>past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerEvents.cs</li>
+              
+              <li>past projects/2D-Platformer-2025-Summer/Assets/Scripts/Managers/GameManager.cs</li>
+              
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+  </main>
+  <footer class="preview-footer">
+    <div class="preview-footer-inner">
+      <span>Local preview generated from Jekyll source files.</span>
+      <span>Not a deploy artifact.</span>
+    </div>
+  </footer>
+</body>
+</html>

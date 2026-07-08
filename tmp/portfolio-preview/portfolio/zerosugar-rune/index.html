@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zerosugar Rune</title>
+  <style>
+    body {
+      margin: 0;
+      color: #172026;
+      background: #f6f8f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .preview-header,
+    .preview-footer {
+      background: #ffffff;
+      border-bottom: 1px solid #d9e2e7;
+    }
+    .preview-header-inner,
+    .preview-footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .preview-brand {
+      color: #172026;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .preview-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .preview-nav a {
+      color: #344854;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .preview-footer {
+      border-top: 1px solid #d9e2e7;
+      border-bottom: 0;
+    }
+    .preview-footer-inner {
+      color: #5d6b75;
+      font-size: 0.9rem;
+    }
+    :root {
+    --portfolio-ink: #172026;
+    --portfolio-muted: #5d6b75;
+    --portfolio-line: #d9e2e7;
+    --portfolio-paper: #f6f8f6;
+    --portfolio-panel: #ffffff;
+    --portfolio-blue: #1d6f9f;
+    --portfolio-green: #23745b;
+    --portfolio-red: #a63f3f;
+    --portfolio-gold: #9f6b1d;
+  }
+
+  .portfolio-shell {
+    color: var(--portfolio-ink);
+    background: var(--portfolio-paper);
+  }
+
+  .portfolio-hero {
+    padding: 72px 0 44px;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: #eef5f4;
+  }
+
+  .portfolio-wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .portfolio-kicker {
+    margin: 0 0 12px;
+    color: var(--portfolio-blue);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .portfolio-title {
+    max-width: 880px;
+    margin: 0;
+    font-size: 4.2rem;
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+
+  .portfolio-lead {
+    max-width: 760px;
+    margin: 22px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .portfolio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #fff;
+    color: #30404a;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .portfolio-band {
+    padding: 54px 0;
+    border-bottom: 1px solid var(--portfolio-line);
+  }
+
+  .portfolio-nav-band {
+    padding: 18px 0;
+    background: #fff;
+  }
+
+  .portfolio-band h2 {
+    margin: 0 0 20px;
+    font-size: 1.65rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .portfolio-band h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .portfolio-card {
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-card p,
+  .portfolio-card li,
+  .portfolio-copy p,
+  .portfolio-copy li {
+    color: var(--portfolio-muted);
+    line-height: 1.75;
+  }
+
+  .portfolio-card ul,
+  .portfolio-copy ul {
+    margin: 10px 0 0;
+    padding-left: 1.15rem;
+  }
+
+  .portfolio-project-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .portfolio-project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-project-row p {
+    margin: 6px 0 0;
+    color: var(--portfolio-muted);
+    line-height: 1.65;
+  }
+
+  .portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--portfolio-blue);
+    border-radius: 6px;
+    color: var(--portfolio-blue);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .portfolio-actions,
+  .portfolio-links,
+  .portfolio-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .portfolio-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #f7fafb;
+    color: #2f4652;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .portfolio-link.secondary {
+    border-color: var(--portfolio-line);
+    color: var(--portfolio-ink);
+    background: #fff;
+  }
+
+  .portfolio-small {
+    margin: 8px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-file-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-file-list li {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #edf3f5;
+    color: #32424a;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .portfolio-aside {
+    position: sticky;
+    top: 20px;
+    padding: 20px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-aside dl {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .portfolio-aside dt {
+    color: var(--portfolio-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .portfolio-aside dd {
+    margin: 2px 0 0;
+    color: var(--portfolio-ink);
+    font-weight: 700;
+  }
+
+  .portfolio-flow {
+    display: grid;
+    gap: 18px;
+  }
+
+  .portfolio-step {
+    padding: 22px;
+    border-left: 5px solid var(--portfolio-blue);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-step.problem { border-left-color: var(--portfolio-red); }
+  .portfolio-step.constraint { border-left-color: var(--portfolio-gold); }
+  .portfolio-step.design { border-left-color: var(--portfolio-blue); }
+  .portfolio-step.implementation { border-left-color: var(--portfolio-green); }
+
+  .portfolio-code {
+    overflow-x: auto;
+    margin: 14px 0 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: #15212a;
+    color: #e9f2f2;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-placeholder {
+    display: grid;
+    min-height: 220px;
+    place-items: center;
+    padding: 22px;
+    border: 1px dashed #9bb0ba;
+    border-radius: 8px;
+    background: #eef4f2;
+    color: #52666f;
+    text-align: center;
+  }
+
+  .portfolio-placeholder strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--portfolio-ink);
+  }
+
+  .portfolio-note {
+    padding: 18px 20px;
+    border-radius: 8px;
+    background: #fff7e8;
+    color: #594222;
+  }
+
+  @media (max-width: 820px) {
+    .portfolio-detail-layout,
+    .portfolio-project-row {
+      grid-template-columns: 1fr;
+    }
+
+    .portfolio-aside {
+      position: static;
+    }
+
+    .portfolio-hero {
+      padding-top: 46px;
+    }
+
+    .portfolio-title {
+      font-size: 2.4rem;
+    }
+  }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <div class="preview-header-inner">
+      <a class="preview-brand" href="/portfolio/">조현호 Portfolio Preview</a>
+      <nav class="preview-nav" aria-label="Preview navigation">
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/portfolio/nunbora/">NUNBORA</a>
+        <a href="/portfolio/zerosugar-rune/">Zerosugar Rune</a>
+        <a href="/portfolio/2d-platformer/">2D Platformer</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-shell">
+
+
+<section class="portfolio-hero">
+  <div class="portfolio-wrap">
+    <p class="portfolio-kicker">2025.09 - 2025.12 · 5인 팀 프로젝트</p>
+    <h1 class="portfolio-title">Zerosugar Rune</h1>
+    <p class="portfolio-lead">
+      캐주얼 소울라이크를 목표로 한 팀 프로젝트에서 스테이지 구조와 진행 흐름을 설계하고, 상자/열쇠/문/씬 전환처럼 플레이어의 진행을 이어주는 상호작용을 구현했다.
+    </p>
+    <ul class="portfolio-meta">
+      <li class="portfolio-pill">기획, 레벨 디자인 및 PM, 상호작용/씬 전환 통합 스크립트</li>
+      
+      <li class="portfolio-pill">Unity</li>
+      
+      <li class="portfolio-pill">C#</li>
+      
+      <li class="portfolio-pill">ProBuilder</li>
+      
+      <li class="portfolio-pill">GitHub</li>
+      
+      <li class="portfolio-pill">Notion</li>
+      
+    </ul>
+    <div class="portfolio-actions">
+      <a class="portfolio-link" href="https://github.com/chohyeonho/Zero_Sugar_Rune" rel="noopener">GitHub</a>
+      <a class="portfolio-link secondary" href="https://chohyeonho.itch.io/zero-sugar-rune" rel="noopener">Itch.io</a>
+      <a class="portfolio-link secondary" href="https://youtu.be/DRQYtAQwXqE" rel="noopener">Video</a>
+      <a class="portfolio-link secondary" href="/portfolio/">목록</a>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-band portfolio-nav-band">
+  <div class="portfolio-wrap">
+    <ul class="portfolio-toc">
+      <li><a href="#highlights">하이라이트</a></li>
+      <li><a href="#problem">문제</a></li>
+      <li><a href="#design">설계</a></li>
+      <li><a href="#implementation">구현 세부</a></li>
+      <li><a href="#verification">검증</a></li>
+      <li><a href="#evidence">근거 파일</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap portfolio-detail-layout">
+    <div class="portfolio-flow">
+      <article class="portfolio-card" id="highlights">
+        <h2>핵심 하이라이트</h2>
+        <div class="portfolio-grid">
+          <div>
+            <h3>한 입력, 여러 오브젝트</h3>
+            <p>
+              <code>PlayerInteraction</code>은 <code>Physics.OverlapSphere</code>로 주변 오브젝트를 찾고,
+              한 오브젝트에 여러 <code>IInteractable</code>이 붙어 있어도 각각 검사했습니다. 가장 가까운 대상만 실행해
+              상자, 문, 씬 전환을 같은 E키 흐름에서 다뤘습니다.
+            </p>
+          </div>
+          <div>
+            <h3>조건과 연출의 분리</h3>
+            <p>
+              <code>SceneTransitionInteraction</code>은 <code>ICondition</code> 목록을 검사하고, 조건을 만족하면
+              이벤트를 실행한 뒤 씬을 전환합니다. 열쇠 조건은 <code>KeyCondition</code>으로 분리했습니다.
+            </p>
+          </div>
+          <div>
+            <h3>전환 중 입력 잠금</h3>
+            <p>
+              씬 전환 루틴에서 모든 <code>PlayerInput</code>을 비활성화하고 Cinemachine 입력 컴포넌트도 잠가,
+              문이 열리거나 화면이 넘어가는 동안 중복 입력이 들어오지 않게 했습니다.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="portfolio-step problem" id="problem">
+        <h2>문제</h2>
+        <p>
+          Zerosugar Rune은 튜토리얼, 던전, 보스전으로 이어지는 진행형 스테이지였습니다. 플레이어가 상자를 열고,
+          열쇠를 얻고, 문을 열고, 다음 씬으로 넘어가는 흐름이 끊기면 레벨 디자인 의도도 같이 무너지는 구조였습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step constraint">
+        <h2>원인과 제약</h2>
+        <p>
+          각 오브젝트가 제각각 입력을 처리하면 UI 안내, 잠금 조건, 씬 전환 조건을 맞추기 어려웠습니다.
+          팀 프로젝트 특성상 맵, 기능, UI 작업물이 따로 올라오기 때문에 병합 후에도 진행 흐름이 깨지지 않는
+          공통 상호작용 규칙이 필요했습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step design" id="design">
+        <h2>설계 선택</h2>
+        <p>
+          상호작용 오브젝트는 <code>IInteractable</code>로 묶고, 플레이어 입력은 <code>PlayerInteraction</code>이
+          현재 대상에게 위임하도록 정리했습니다. 씬 전환 조건은 <code>ICondition</code> 계열로 분리해 열쇠 보유,
+          상태 플래그 같은 요구사항을 오브젝트 밖에서 확인할 수 있게 했습니다.
+        </p>
+        <pre class="portfolio-code"><code>IInteractable -> TreasureChest, LockedDoor, LeverInteraction
+PlayerInteraction -> OverlapSphere, nearest target, cooldown
+ICondition -> KeyCondition, BoolCondition
+SceneTransitionInteraction -> condition check, input lock, stat save, scene load</code></pre>
+      </article>
+
+      <article class="portfolio-step implementation" id="implementation">
+        <h2>구현</h2>
+        <ul>
+          <li>상자, 문, 레버를 같은 입력 흐름에서 처리하도록 인터페이스 기반으로 묶었습니다.</li>
+          <li>열쇠 조건과 상태 조건을 분리해 씬 전환 로직이 특정 오브젝트 구현에 직접 묶이지 않게 했습니다.</li>
+          <li>레벨 디자인은 튜토리얼에서 규칙을 알려주고, 던전에서 반복 숙련시키고, 보스전에서 종합하게 배치했습니다.</li>
+          <li>PM 역할에서는 GitHub 병합, 충돌 해결, 기능과 맵 통합을 맡아 팀 작업물이 하나의 플레이 흐름으로 이어지게 조정했습니다.</li>
+        </ul>
+      </article>
+
+      <article class="portfolio-step implementation">
+        <h2>구현 세부 1. 상호작용 선택</h2>
+        <p>
+          플레이어가 E키를 누를 때마다 모든 후보를 실행하지 않고, 쿨다운을 통과한 뒤 상호작용 범위 안의 후보를 찾았습니다.
+          <code>GetComponents&lt;IInteractable&gt;</code>로 한 오브젝트에 붙은 여러 상호작용도 모두 확인하고,
+          <code>CanInteract</code>가 true인 대상 중 가장 가까운 하나만 실행했습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step implementation">
+        <h2>구현 세부 2. 상자와 열쇠</h2>
+        <p>
+          <code>TreasureChest</code>는 등록된 적들이 모두 비활성화되면 잠금 해제되고, 플레이어가 범위 안에 있을 때
+          잠김/해제 상태에 따라 다른 highlight를 보여줬습니다. 상자가 열리면 뚜껑 회전 연출과 함께
+          <code>PlayerInventory.AddKeys</code>로 열쇠를 지급했습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step implementation">
+        <h2>구현 세부 3. 문과 씬 전환</h2>
+        <p>
+          <code>LockedDoor</code>는 열쇠가 있을 때 문 회전과 blocker 제거를 처리하고, 같은 문에
+          <code>SceneTransitionInteraction</code>이 붙어 있으면 UI 문구도 전환 조건을 기준으로 갱신했습니다.
+          씬 전환은 플레이어 스탯 저장, 다음 스테이지 해금, 입력 복구 실패 처리까지 포함했습니다.
+        </p>
+      </article>
+
+      <article class="portfolio-step" id="verification">
+        <h2>검증과 결과</h2>
+        <p>
+          이 프로젝트는 “플레이어 진행 흐름을 설계하고 구현한 경험”으로 사용합니다. 코드 자체보다도 맵 구조,
+          상호작용 규칙, 씬 전환 조건이 함께 맞물려야 했다는 점을 상세 페이지에서 보여줍니다.
+        </p>
+        <ul>
+          <li>상자 잠김 상태에서는 상호작용이 실행되지 않고, 적 처치 후에만 열리는지 확인합니다.</li>
+          <li>열쇠가 없을 때 문/전환 UI가 잠김 상태로 보이고, 열쇠 획득 후 전환 조건이 true가 되는지 확인합니다.</li>
+          <li>씬 전환 중 이동, 공격, 카메라 입력이 중복으로 들어오지 않는지 확인합니다.</li>
+        </ul>
+        <div class="portfolio-placeholder">
+          <div>
+            <strong>캡처 필요</strong>
+            stage_map.png, interaction_chest.gif, door_scene_transition.gif
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="portfolio-aside">
+      <dl>
+        <div>
+          <dt>Role</dt>
+          <dd>기획, 레벨 디자인 및 PM, 상호작용/씬 전환 통합 스크립트</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Unity, C#, ProBuilder, GitHub, Notion</dd>
+        </div>
+        <div>
+          <dt>Highlights</dt>
+          <dd>
+            <ul>
+              
+              <li>튜토리얼, 던전, 보스전으로 이어지는 선형 스테이지 구성.</li>
+              
+              <li>IInteractable 기반 상호작용으로 상자, 문, 레버 흐름 통합.</li>
+              
+              <li>KeyCondition, BoolCondition으로 씬 전환 조건 분리.</li>
+              
+              <li>GitHub 병합과 충돌 해결, 기능/UI/맵 통합.</li>
+              
+            </ul>
+          </dd>
+        </div>
+        <div id="evidence">
+          <dt>Evidence Files</dt>
+          <dd>
+            <ul class="portfolio-file-list">
+              
+              <li>past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/IInteractable.cs</li>
+              
+              <li>past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/PlayerInteraction.cs</li>
+              
+              <li>past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/TreasureChest.cs</li>
+              
+              <li>past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/SceneTransition/SceneTransitionInteraction.cs</li>
+              
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+  </main>
+  <footer class="preview-footer">
+    <div class="preview-footer-inner">
+      <span>Local preview generated from Jekyll source files.</span>
+      <span>Not a deploy artifact.</span>
+    </div>
+  </footer>
+</body>
+</html>

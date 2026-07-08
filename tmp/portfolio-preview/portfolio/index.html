@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      color: #172026;
+      background: #f6f8f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .preview-header,
+    .preview-footer {
+      background: #ffffff;
+      border-bottom: 1px solid #d9e2e7;
+    }
+    .preview-header-inner,
+    .preview-footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+    .preview-brand {
+      color: #172026;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .preview-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .preview-nav a {
+      color: #344854;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .preview-footer {
+      border-top: 1px solid #d9e2e7;
+      border-bottom: 0;
+    }
+    .preview-footer-inner {
+      color: #5d6b75;
+      font-size: 0.9rem;
+    }
+    :root {
+    --portfolio-ink: #172026;
+    --portfolio-muted: #5d6b75;
+    --portfolio-line: #d9e2e7;
+    --portfolio-paper: #f6f8f6;
+    --portfolio-panel: #ffffff;
+    --portfolio-blue: #1d6f9f;
+    --portfolio-green: #23745b;
+    --portfolio-red: #a63f3f;
+    --portfolio-gold: #9f6b1d;
+  }
+
+  .portfolio-shell {
+    color: var(--portfolio-ink);
+    background: var(--portfolio-paper);
+  }
+
+  .portfolio-hero {
+    padding: 72px 0 44px;
+    border-bottom: 1px solid var(--portfolio-line);
+    background: #eef5f4;
+  }
+
+  .portfolio-wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  .portfolio-kicker {
+    margin: 0 0 12px;
+    color: var(--portfolio-blue);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .portfolio-title {
+    max-width: 880px;
+    margin: 0;
+    font-size: 4.2rem;
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+
+  .portfolio-lead {
+    max-width: 760px;
+    margin: 22px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .portfolio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #fff;
+    color: #30404a;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .portfolio-band {
+    padding: 54px 0;
+    border-bottom: 1px solid var(--portfolio-line);
+  }
+
+  .portfolio-nav-band {
+    padding: 18px 0;
+    background: #fff;
+  }
+
+  .portfolio-band h2 {
+    margin: 0 0 20px;
+    font-size: 1.65rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  .portfolio-band h3 {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .portfolio-card {
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-card p,
+  .portfolio-card li,
+  .portfolio-copy p,
+  .portfolio-copy li {
+    color: var(--portfolio-muted);
+    line-height: 1.75;
+  }
+
+  .portfolio-card ul,
+  .portfolio-copy ul {
+    margin: 10px 0 0;
+    padding-left: 1.15rem;
+  }
+
+  .portfolio-project-list {
+    display: grid;
+    gap: 16px;
+  }
+
+  .portfolio-project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    padding: 22px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: var(--portfolio-panel);
+  }
+
+  .portfolio-project-row p {
+    margin: 6px 0 0;
+    color: var(--portfolio-muted);
+    line-height: 1.65;
+  }
+
+  .portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--portfolio-blue);
+    border-radius: 6px;
+    color: var(--portfolio-blue);
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .portfolio-actions,
+  .portfolio-links,
+  .portfolio-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .portfolio-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 999px;
+    background: #f7fafb;
+    color: #2f4652;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .portfolio-link.secondary {
+    border-color: var(--portfolio-line);
+    color: var(--portfolio-ink);
+    background: #fff;
+  }
+
+  .portfolio-small {
+    margin: 8px 0 0;
+    color: var(--portfolio-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-file-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .portfolio-file-list li {
+    padding: 9px 10px;
+    border-radius: 6px;
+    background: #edf3f5;
+    color: #32424a;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  .portfolio-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .portfolio-aside {
+    position: sticky;
+    top: 20px;
+    padding: 20px;
+    border: 1px solid var(--portfolio-line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-aside dl {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .portfolio-aside dt {
+    color: var(--portfolio-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .portfolio-aside dd {
+    margin: 2px 0 0;
+    color: var(--portfolio-ink);
+    font-weight: 700;
+  }
+
+  .portfolio-flow {
+    display: grid;
+    gap: 18px;
+  }
+
+  .portfolio-step {
+    padding: 22px;
+    border-left: 5px solid var(--portfolio-blue);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .portfolio-step.problem { border-left-color: var(--portfolio-red); }
+  .portfolio-step.constraint { border-left-color: var(--portfolio-gold); }
+  .portfolio-step.design { border-left-color: var(--portfolio-blue); }
+  .portfolio-step.implementation { border-left-color: var(--portfolio-green); }
+
+  .portfolio-code {
+    overflow-x: auto;
+    margin: 14px 0 0;
+    padding: 16px;
+    border-radius: 8px;
+    background: #15212a;
+    color: #e9f2f2;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .portfolio-placeholder {
+    display: grid;
+    min-height: 220px;
+    place-items: center;
+    padding: 22px;
+    border: 1px dashed #9bb0ba;
+    border-radius: 8px;
+    background: #eef4f2;
+    color: #52666f;
+    text-align: center;
+  }
+
+  .portfolio-placeholder strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--portfolio-ink);
+  }
+
+  .portfolio-note {
+    padding: 18px 20px;
+    border-radius: 8px;
+    background: #fff7e8;
+    color: #594222;
+  }
+
+  @media (max-width: 820px) {
+    .portfolio-detail-layout,
+    .portfolio-project-row {
+      grid-template-columns: 1fr;
+    }
+
+    .portfolio-aside {
+      position: static;
+    }
+
+    .portfolio-hero {
+      padding-top: 46px;
+    }
+
+    .portfolio-title {
+      font-size: 2.4rem;
+    }
+  }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <div class="preview-header-inner">
+      <a class="preview-brand" href="/portfolio/">조현호 Portfolio Preview</a>
+      <nav class="preview-nav" aria-label="Preview navigation">
+        <a href="/portfolio/">Portfolio</a>
+        <a href="/portfolio/nunbora/">NUNBORA</a>
+        <a href="/portfolio/zerosugar-rune/">Zerosugar Rune</a>
+        <a href="/portfolio/2d-platformer/">2D Platformer</a>
+      </nav>
+    </div>
+  </header>
+  <main class="portfolio-shell">
+
+<section class="portfolio-hero">
+  <div class="portfolio-wrap">
+    <p class="portfolio-kicker">Gameplay Programmer Portfolio</p>
+    <h1 class="portfolio-title">상태 흐름과 사용성을 함께 다루는 신입 게임 플레이 프로그래머</h1>
+    <p class="portfolio-lead">
+      조현호는 Unity/C# 기반 팀 프로젝트에서 인벤토리, 상점, 퀵슬롯, 상호작용, 씬 전환처럼
+      플레이어가 직접 만지는 시스템을 구현해 왔습니다. 이번 포트폴리오는 스타픽시 스튜디오
+      [메이플스타] 지원을 위해, 구현 코드와 문제 해결 과정을 프로젝트별로 분리한 1차 초안입니다.
+    </p>
+    <ul class="portfolio-meta">
+      <li class="portfolio-pill">Unity/C# gameplay</li>
+      <li class="portfolio-pill">UI state flow</li>
+      <li class="portfolio-pill">Interaction systems</li>
+      <li class="portfolio-pill">Photon state debugging</li>
+      <li class="portfolio-pill">AI-assisted workflow</li>
+    </ul>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap portfolio-grid">
+    <article class="portfolio-card">
+      <h2>지원 포지셔닝</h2>
+      <p>
+        강점은 새로운 기술명을 나열하는 것보다, 플레이어 행동이 시스템 상태로 어떻게 이어지는지
+        끝까지 추적한 경험에 있습니다. 구매, 장착, 소비, 드랍, 전환처럼 작은 동작들이 꼬였을 때
+        모델과 UI, 네트워크 흐름을 함께 확인하는 방식으로 문제를 좁혔습니다.
+      </p>
+    </article>
+    <article class="portfolio-card">
+      <h2>스타픽시 연결점</h2>
+      <p>
+        MapleStory Worlds와 Lua는 빠르게 학습해 결과로 연결해야 할 새 플랫폼입니다. 대신 지금까지의
+        Unity/C# 게임플레이와 UI 상태 관리 경험을 클라이언트 콘텐츠 구현의 근거로 제시하고,
+        서버 스택과 라이브 운영 요구는 학습 계획과 협업 태도로 분리해 다룹니다.
+      </p>
+    </article>
+    <article class="portfolio-card">
+      <h2>AI 활용 원칙</h2>
+      <p>
+        Codex, Cursor, Claude, GitHub Copilot은 계획 수립, diff 검토, 테스트 조건 정리, 반복 작업 보조에
+        사용합니다. 구현의 최종 판단과 검증 책임은 직접 진다는 원칙으로 포트폴리오 문장에도 과장을
+        넣지 않습니다.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap">
+    <h2>대표 프로젝트</h2>
+    <div class="portfolio-project-list">
+      
+      <article class="portfolio-project-row">
+        <div>
+          <p class="portfolio-kicker">2026.03 - 2026.06 · 6인 팀 프로젝트</p>
+          <h3>NUNBORA: Frostblind</h3>
+          <p>상점에서 구매한 아이템이 그리드 인벤토리, 퀵슬롯, 상자, 사망 드랍까지 이어지는 흐름을 맡았다. UI 편의성보다 더 깊은 문제는 아이템이 어느 저장소에 있고 어떤 상태에서 소비/드랍되어야 하는지를 일관되게 정의하는 일이었다.</p>
+          <div class="portfolio-tag-list">
+            
+            <span class="portfolio-pill">Unity</span>
+            
+            <span class="portfolio-pill">C#</span>
+            
+            <span class="portfolio-pill">Photon/Fusion</span>
+            
+            <span class="portfolio-pill">UI Toolkit</span>
+            
+            <span class="portfolio-pill">GitHub</span>
+            
+          </div>
+        </div>
+        <a class="portfolio-link" href="/portfolio/nunbora/">자세히 보기</a>
+      </article>
+      <article class="portfolio-project-row">
+        <div>
+          <p class="portfolio-kicker">2025.09 - 2025.12 · 5인 팀 프로젝트</p>
+          <h3>Zerosugar Rune</h3>
+          <p>캐주얼 소울라이크를 목표로 한 팀 프로젝트에서 스테이지 구조와 진행 흐름을 설계하고, 상자/열쇠/문/씬 전환처럼 플레이어의 진행을 이어주는 상호작용을 구현했다.</p>
+          <div class="portfolio-tag-list">
+            
+            <span class="portfolio-pill">Unity</span>
+            
+            <span class="portfolio-pill">C#</span>
+            
+            <span class="portfolio-pill">ProBuilder</span>
+            
+            <span class="portfolio-pill">GitHub</span>
+            
+            <span class="portfolio-pill">Notion</span>
+            
+          </div>
+        </div>
+        <a class="portfolio-link" href="/portfolio/zerosugar-rune/">자세히 보기</a>
+      </article>
+      <article class="portfolio-project-row">
+        <div>
+          <p class="portfolio-kicker">2025 여름 · 개인 학습 프로젝트</p>
+          <h3>2D Platformer</h3>
+          <p>개인 학습 프로젝트에서 플레이어 이동, 공격, 체력, 적 피격, 스테이지 전환, UI 표시를 분리해 구현하며 Unity/C# 게임 루프의 기초를 확인했다.</p>
+          <div class="portfolio-tag-list">
+            
+            <span class="portfolio-pill">Unity</span>
+            
+            <span class="portfolio-pill">C#</span>
+            
+            <span class="portfolio-pill">Input System</span>
+            
+            <span class="portfolio-pill">2D Physics</span>
+            
+          </div>
+        </div>
+        <a class="portfolio-link" href="/portfolio/2d-platformer/">자세히 보기</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap portfolio-grid">
+    <article class="portfolio-card">
+      <h2>전시 경험</h2>
+      <p>
+        PlayXpo 전시 경험은 실제 유저가 목표와 UI, 소음 시스템을 어떻게 이해하는지 관찰한 근거로 사용합니다.
+        아직 제출용 문장은 초안 단계이며, 스크린샷과 전시 사진을 연결하면 라이브 피드백 감각을 더 명확히
+        보여줄 수 있습니다.
+      </p>
+    </article>
+    <article class="portfolio-card">
+      <h2>지원 동기 재료</h2>
+      <p>
+        성주원 대표 강연 후기는 “완성된 결과물로 기회를 만든다”는 관점의 지원 동기 재료로 둡니다.
+        현재 웹 페이지에서는 과한 감상문보다, 작은 팀에서 빠르게 증명해야 하는 태도와 연결하는 방향으로
+        후속 정리가 필요합니다.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="portfolio-band">
+  <div class="portfolio-wrap">
+    <div class="portfolio-note">
+      이 페이지는 1차 골격입니다. 이미지와 GIF는 아직 연결하지 않았고, 필요한 캡처 목록은
+      <code>plans/07_asset_manifest.md</code>에 모았습니다.
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="preview-footer">
+    <div class="preview-footer-inner">
+      <span>Local preview generated from Jekyll source files.</span>
+      <span>Not a deploy artifact.</span>
+    </div>
+  </footer>
+</body>
+</html>

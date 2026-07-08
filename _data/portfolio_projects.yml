@@ -1,0 +1,92 @@
+- id: nunbora
+  title: "NUNBORA: Frostblind"
+  period: "2026.03 - 2026.06"
+  team: "6인 팀 프로젝트"
+  role: "인벤토리 담당: 상점, 그리드 인벤토리, 퀵슬롯, 상자, 아이템 드래그 앤 드롭, 아이템 조회 흐름"
+  stack:
+    - Unity
+    - C#
+    - Photon/Fusion
+    - UI Toolkit
+    - GitHub
+  summary: "상점에서 구매한 아이템이 그리드 인벤토리, 퀵슬롯, 상자, 사망 드랍까지 이어지는 흐름을 맡았다. UI 편의성보다 더 깊은 문제는 아이템이 어느 저장소에 있고 어떤 상태에서 소비/드랍되어야 하는지를 일관되게 정의하는 일이었다."
+  highlights:
+    - "가변 크기와 회전을 가진 아이템의 2D 그리드 배치."
+    - "상점 구매/판매와 인벤토리 배치 모드 연결."
+    - "그리드 인벤토리와 퀵슬롯을 합산하는 공용 아이템 조회 API."
+    - "라운드 전환 후 사망 드랍 누락 문제를 상태 생명주기 관점에서 추적."
+  links:
+    github: "https://github.com/chohyeonho/NUNBORA-Frostblind"
+    steam: "https://store.steampowered.com/app/4745200/NUNBORA_Frostblind"
+    detail: "/portfolio/nunbora/"
+  evidence:
+    - "past projects/NUNBORA/Assets/_Project/Scripts/01_PM/GridInventory/Inventory/GridInventoryModel.cs"
+    - "past projects/NUNBORA/Assets/_Project/Scripts/01_PM/GridInventory/Inventory/PlayerItemInventoryQuery.cs"
+    - "past projects/NUNBORA/Assets/_Project/Scripts/01_PM/GridInventory/GlobalDragDropRouter.cs"
+    - "past projects/NUNBORA/Assets/_Project/Scripts/01_PM/Shop/ShopController.cs"
+    - "past projects/NUNBORA/Assets/_Project/Scripts/01_PM/Quickslot/QuickslotUIController.cs"
+  needed_assets:
+    - "assets/portfolio/nunbora/inventory_grid.png"
+    - "assets/portfolio/nunbora/shop_buy_sell.png"
+    - "assets/portfolio/nunbora/drag_drop_chest.gif"
+    - "assets/portfolio/nunbora/death_drop_bug_before_after.png"
+
+- id: zerosugar-rune
+  title: "Zerosugar Rune"
+  period: "2025.09 - 2025.12"
+  team: "5인 팀 프로젝트"
+  role: "기획, 레벨 디자인 및 PM, 상호작용/씬 전환 통합 스크립트"
+  stack:
+    - Unity
+    - C#
+    - ProBuilder
+    - GitHub
+    - Notion
+  summary: "캐주얼 소울라이크를 목표로 한 팀 프로젝트에서 스테이지 구조와 진행 흐름을 설계하고, 상자/열쇠/문/씬 전환처럼 플레이어의 진행을 이어주는 상호작용을 구현했다."
+  highlights:
+    - "튜토리얼, 던전, 보스전으로 이어지는 선형 스테이지 구성."
+    - "IInteractable 기반 상호작용으로 상자, 문, 레버 흐름 통합."
+    - "KeyCondition, BoolCondition으로 씬 전환 조건 분리."
+    - "GitHub 병합과 충돌 해결, 기능/UI/맵 통합."
+  links:
+    github: "https://github.com/chohyeonho/Zero_Sugar_Rune"
+    itch: "https://chohyeonho.itch.io/zero-sugar-rune"
+    youtube: "https://youtu.be/DRQYtAQwXqE"
+    detail: "/portfolio/zerosugar-rune/"
+  evidence:
+    - "past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/IInteractable.cs"
+    - "past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/PlayerInteraction.cs"
+    - "past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/Interact/TreasureChest.cs"
+    - "past projects/Zero_Sugar_Rune/Assets/02_Scripts/Hyeonho/SceneTransition/SceneTransitionInteraction.cs"
+  needed_assets:
+    - "assets/portfolio/zerosugar-rune/stage_map.png"
+    - "assets/portfolio/zerosugar-rune/interaction_chest.gif"
+    - "assets/portfolio/zerosugar-rune/door_scene_transition.gif"
+
+- id: 2d-platformer
+  title: "2D Platformer"
+  period: "2025 여름"
+  team: "개인 학습 프로젝트"
+  role: "플레이어 이동/공격/체력/UI/게임 루프 확장"
+  stack:
+    - Unity
+    - C#
+    - Input System
+    - 2D Physics
+  summary: "개인 학습 프로젝트에서 플레이어 이동, 공격, 체력, 적 피격, 스테이지 전환, UI 표시를 분리해 구현하며 Unity/C# 게임 루프의 기초를 확인했다."
+  highlights:
+    - "Idle, Move, Jump, Fall 흐름을 명시적인 상태 전환으로 관리."
+    - "PlayerAttack, WeaponController, WeaponData로 공격 데이터를 분리."
+    - "PlayerEvents와 EnemyEvents로 UI/사운드/피격 반응 연결."
+    - "GameManager, UIManager, InputManager로 루프와 표시 책임 분리."
+  links:
+    github: "https://github.com/chohyeonho/2D-Platformer-2025-Summer"
+    detail: "/portfolio/2d-platformer/"
+  evidence:
+    - "past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerController.cs"
+    - "past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerAttack.cs"
+    - "past projects/2D-Platformer-2025-Summer/Assets/Scripts/Player/PlayerEvents.cs"
+    - "past projects/2D-Platformer-2025-Summer/Assets/Scripts/Managers/GameManager.cs"
+  needed_assets:
+    - "assets/portfolio/2d-platformer/attack_fsm.gif"
+    - "assets/portfolio/2d-platformer/stage_clear_loop.gif"

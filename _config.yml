@@ -21,6 +21,12 @@ exclude:
 - Gemfile.lock
 - alembic-jekyll-theme.gemspec
 - .jekyll-cache
+- plans
+- reference
+- evidence
+- pdfs
+- past projects
+- profile
 
 # 2. Installed Gems
 plugins:
@@ -127,6 +133,8 @@ navigation_header:
 #  url: /elements/
 - title: Blog
   url: /blog/
+- title: Portfolio
+  url: /portfolio/
 - title: Categories
   url: /categories/
 - title: Search

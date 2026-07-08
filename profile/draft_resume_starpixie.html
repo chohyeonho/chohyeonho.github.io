@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>draft_resume_starpixie</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5c6972;
+      --line: #d9e2e7;
+      --paper: #ffffff;
+      --soft: #eef5f4;
+      --blue: #1d6f9f;
+      --green: #23745b;
+      --gold: #9f6b1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      background: #e7ecef;
+      color: var(--ink);
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      padding: 10mm 12mm 16mm;
+      background: var(--paper);
+      box-shadow: 0 12px 32px rgba(23, 32, 38, 0.14);
+      position: relative;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    p, li { word-break: keep-all; }
+
+    .header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36mm;
+      gap: 8mm;
+      padding-bottom: 5mm;
+      border-bottom: 2px solid var(--ink);
+      align-items: start;
+    }
+
+    .kicker {
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    h1 {
+      font-size: 29px;
+      line-height: 1.05;
+      font-weight: 950;
+    }
+
+    .role {
+      margin-top: 6px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .lead {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 9.6px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .photo-box {
+      display: grid;
+      place-items: center;
+      width: 36mm;
+      height: 42mm;
+      border: 1px dashed #9bb0ba;
+      border-radius: 8px;
+      background: var(--soft);
+      color: #52666f;
+      text-align: center;
+      font-size: 9px;
+      line-height: 1.4;
+      padding: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 5mm;
+    }
+
+    .info {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #fff;
+    }
+
+    .info b {
+      display: block;
+      color: var(--muted);
+      font-size: 8.6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .info span {
+      color: var(--ink);
+      font-size: 9px;
+      line-height: 1.38;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 4.6mm;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .summary {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fbfcfd;
+      color: #2f3d46;
+      font-size: 8.9px;
+      line-height: 1.5;
+    }
+
+    .table {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 34mm minmax(0, 1fr);
+      border-bottom: 1px solid #e7eef2;
+    }
+
+    .row:last-child { border-bottom: 0; }
+
+    .label {
+      padding: 5px 8px;
+      background: #f3f7f8;
+      color: var(--muted);
+      font-size: 8.4px;
+      font-weight: 900;
+    }
+
+    .value {
+      padding: 5px 8px;
+      color: #26343d;
+      font-size: 8.6px;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+    }
+
+    .project.green { border-left-color: var(--green); }
+    .project.gold { border-left-color: var(--gold); margin-bottom: 0; }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .project h3 {
+      font-size: 10.8px;
+      font-weight: 950;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 7.8px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .role-line {
+      margin-bottom: 3px;
+      color: var(--blue);
+      font-size: 8.2px;
+      font-weight: 850;
+      line-height: 1.35;
+    }
+
+    .project.green .role-line { color: var(--green); }
+    .project.gold .role-line { color: var(--gold); }
+
+    ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    li {
+      margin: 1px 0;
+      color: #26343d;
+      font-size: 7.9px;
+      line-height: 1.34;
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.92em;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #eef3f6;
+      color: #26343d;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      border: 1px solid #d5e0e5;
+      border-radius: 999px;
+      padding: 2px 6px;
+      background: #f7fafb;
+      color: #465963;
+      font-size: 7.2px;
+      font-weight: 800;
+    }
+
+    .essay h2 {
+      font-size: 16px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .essay p {
+      margin-bottom: 8px;
+      color: #26343d;
+      font-size: 10px;
+      line-height: 1.75;
+      text-align: justify;
+    }
+
+    .note {
+      border: 1px solid #ead6ad;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff8e8;
+      color: #594222;
+      font-size: 9.2px;
+      line-height: 1.6;
+    }
+
+    .doc-footer {
+      position: absolute;
+      left: 16mm;
+      right: 16mm;
+      bottom: 6mm;
+      border-top: 1px solid var(--line);
+      padding-top: 4mm;
+      color: var(--muted);
+      font-size: 8.4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="header">
+      <div>
+        <div class="kicker">Draft Resume</div>
+        <h1>조현호</h1>
+        <div class="role">[메이플스타] 신입 게임 플레이 프로그래머 지원 초안</div>
+        <p class="lead">
+          Unity/C# 팀 프로젝트에서 플레이어가 직접 사용하는 상점, 그리드 인벤토리, 퀵슬롯,
+          상자, 상호작용, 씬 전환을 구현했습니다. 강점은 기능을 붙이는 데서 멈추지 않고,
+          상태의 소유자와 생명주기를 추적해 실제 플레이 흐름이 안정적으로 이어지게 만드는 데 있습니다.
+        </p>
+      </div>
+      <div class="photo-box">
+        증명사진 자리<br />
+        실제 파일 추가 후 교체
+      </div>
+    </header>
+
+    <section class="info-grid">
+      <div class="info"><b>Contact</b><span>roborobot17@gmail.com<br />010-9342-1306</span></div>
+      <div class="info"><b>Education</b><span>국민대학교 소프트웨어학부<br />2028년 2월 졸업 예정</span></div>
+      <div class="info"><b>Availability</b><span>2026년 7월부터 풀타임 가능</span></div>
+      <div class="info"><b>Links</b><span>github.com/chohyeonho<br />chohyeonho.github.io/portfolio/</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Profile</div>
+      <p class="summary">
+        대표 프로젝트 NUNBORA: Frostblind에서는 상점, 그리드 인벤토리, 퀵슬롯, 상자, 드래그 앤 드롭,
+        아이템 조회 흐름을 맡았습니다. 라운드 전환 후 첫 사망에서 아이템 드랍이 누락되는 문제를
+        “네트워크 전송 오류”로 단정하지 않고, 라운드 종료 페널티와 일반 사망 드랍 억제 상태가 섞인
+        생명주기 문제로 추적했습니다. MapleStory Worlds와 Lua는 빠르게 학습해야 할 새 플랫폼으로 두고,
+        현재의 Unity/C# 게임플레이 구현 경험을 클라이언트 콘텐츠와 UI 상태 관리 역량의 근거로 제시합니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Skills</div>
+      <div class="table">
+        <div class="row"><div class="label">Core</div><div class="value">C#, Unity, Git/GitHub, Notion, UI Toolkit, UGUI</div></div>
+        <div class="row"><div class="label">Gameplay</div><div class="value">Grid Inventory, Drag & Drop, Interaction, FSM, Scene Flow, Item State Lifecycle</div></div>
+        <div class="row"><div class="label">Network/Debug</div><div class="value">Photon 환경의 호스트/클라이언트 상태 불일치 재현, 로그 기반 원인 추적</div></div>
+        <div class="row"><div class="label">AI Tools</div><div class="value">Codex, Cursor, Claude, GitHub Copilot을 계획 수립, diff 검토, 테스트 조건 정리에 활용</div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Projects</div>
+      <article class="project">
+        <div class="project-head">
+          <h3>NUNBORA: Frostblind</h3>
+          <div class="meta">2026.03 - 2026.06 · 6인 팀</div>
+        </div>
+        <div class="role-line">담당: 상점, 그리드 인벤토리, 퀵슬롯, 상자, 아이템 드래그 앤 드롭, 공용 아이템 조회 흐름</div>
+        <ul>
+          <li>가변 크기 아이템의 배치, 회전, 충돌 검사, 스택 병합·분할을 처리하는 <code>GridInventoryModel</code> 흐름 정리</li>
+          <li>여러 셀이 같은 <code>ItemInstance</code>를 참조하는 구조에서 anchor 좌표와 <code>HashSet</code> 기반 중복 카운트 방지 기준 적용</li>
+          <li>상점 구매/판매와 인벤토리 배치 모드를 연결하고, 골드 승인 후 배치 실패 시 환불해야 하는 구매 생명주기 정리</li>
+          <li>퀵슬롯과 그리드 인벤토리를 합산하는 <code>PlayerItemInventoryQuery</code>로 총기 발사, 판매, 조건 확인 기준을 통일</li>
+          <li>2라운드 첫 사망 드랍 누락을 라운드 종료 페널티와 일반 사망 드랍 억제의 상태 생명주기 문제로 분석</li>
+        </ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Photon</span><span class="tag">UI Toolkit</span></div>
+      </article>
+
+      <article class="project green">
+        <div class="project-head">
+          <h3>Zerosugar Rune</h3>
+          <div class="meta">2025.09 - 2025.12 · 5인 팀</div>
+        </div>
+        <div class="role-line">담당: 기획, 레벨 디자인 및 PM, IInteractable 기반 상호작용/씬 전환 통합</div>
+        <ul>
+          <li>튜토리얼, 던전, 보스전으로 이어지는 선형 스테이지 구조와 전투 동선 설계</li>
+          <li><code>IInteractable</code>, <code>PlayerInteraction</code>, <code>TreasureChest</code>, <code>LockedDoor</code>로 오브젝트 상호작용 흐름 구현</li>
+          <li><code>KeyCondition</code>, <code>BoolCondition</code>으로 씬 전환 조건을 분리해 진행 조건과 UI 안내 불일치 수정</li>
+          <li>씬 전환 중 <code>PlayerInput</code>과 Cinemachine 입력을 비활성화해 중복 상호작용과 카메라 제어 간섭 방지</li>
+        </ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Level Design</span><span class="tag">Interaction</span></div>
+      </article>
+
+      <article class="project gold">
+        <div class="project-head">
+          <h3>2D Platformer</h3>
+          <div class="meta">2025 여름 · 개인 학습</div>
+        </div>
+        <div class="role-line">담당: 이동, 공격, FSM, UI, 게임 루프 확장</div>
+        <ul>
+          <li>Idle, Move, Jump, Fall 상태를 분리하고, 발 raycast와 stomp 판정으로 이동/피격 흐름 구성</li>
+          <li><code>PlayerAttack</code>의 공격 유효 구간 동안 <code>Physics2D.CircleCastAll</code>을 수행하고, 한 번 맞은 대상을 기록해 중복 피격 방지</li>
+          <li>3개 스테이지, 사망, 재시작, 클리어 흐름을 직접 구현하며 이후 팀 프로젝트의 상태 흐름 설계 기초 마련</li>
+        </ul>
+        <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">FSM</span><span class="tag">Personal Project</span></div>
+      </article>
+    </section>
+    <div class="doc-footer"><span>조현호 · draft resume source · PDF export before submission</span><span>01</span></div>
+  </article>
+
+  <article class="page essay">
+    <div class="kicker">Draft Cover Letter</div>
+    <h1>자기소개 초안</h1>
+
+    <section class="section">
+      <h2>1. 클래식의 템포를 해치지 않는 안정적인 플레이 경험을 만들고 싶습니다.</h2>
+      <p>
+        스타픽시 스튜디오가 MapleStory Worlds 위에서 클래식 RPG의 감각을 오늘의 플랫폼과 라이브 환경으로 다시 구현한다는 점에 관심을 가졌습니다.
+        성주원 대표 강연을 들으며 가장 크게 남은 것은 좋은 아이디어보다, 작동하는 결과물을 완성하고 사람들에게 보여 기회로 연결하는 태도였습니다.
+        저는 기능을 빨리 붙이는 것만큼이나, 플레이어가 기억하는 속도감과 성취감을 해치지 않는 판단이 중요하다고 생각합니다.
+      </p>
+      <p>
+        지금까지는 Unity/C# 프로젝트에서 시스템 구현과 상태 추적을 경험했습니다. MapleStory Worlds와 Lua는 새롭게 익혀야 할 영역입니다.
+        다만 NUNBORA에서 아이템 상태와 UI 흐름을 추적한 경험은, 새 플랫폼에서도 플레이어 행동이 데이터와 화면으로 이어지는 구조를 빠르게 파악하는 기반이 될 수 있다고 봅니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>2. 문제를 단일 함수가 아니라 상태 생명주기와 유저 흐름으로 추적했습니다.</h2>
+      <p>
+        NUNBORA에서 가장 크게 배운 점은 게임 플레이 문제가 여러 시스템의 경계에서 발생한다는 점입니다.
+        상점, 인벤토리, 퀵슬롯, 상자, 라운드 전환, 사망 드랍은 각각 독립된 기능처럼 보였지만,
+        실제 플레이에서는 하나의 아이템이 여러 저장소와 이벤트를 오갔습니다. PlayXpo에서는 개발자에게 당연한 목표와 UI가 처음 보는 유저에게는 당연하지 않다는 것도 배웠습니다.
+      </p>
+      <p>
+        특히 2라운드 첫 사망에서 아이템 드랍이 누락되는 문제는 라운드 종료 페널티와 일반 사망 드랍 억제 상태가 섞여 생긴 문제였습니다.
+        저는 이를 단순한 RPC 오류로 단정하지 않고, 상태가 언제 생성되고 소비되고 초기화되어야 하는지 기준을 다시 세웠습니다.
+        이 경험을 통해 빠른 구현보다 상태 소유자, 생명주기, 유저가 실제로 막히는 지점을 함께 확인하는 습관을 갖게 되었습니다.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>3. AI 도구는 속도를 높이되, 검증 책임은 직접 지겠습니다.</h2>
+      <p>
+        저는 Codex, Cursor, Claude, GitHub Copilot을 계획 수립, 구현 후보 생성, diff 검토, 테스트 조건 정리에 활용합니다.
+        그러나 생성된 코드를 그대로 신뢰하지 않고, 호출 순서와 데이터 흐름을 직접 따라가며 재현 조건과 검증 결과를 남깁니다.
+      </p>
+      <p>
+        입사 초기에는 기존 코드베이스와 팀 규칙을 먼저 읽고, 작은 수정부터 안정적으로 완료하겠습니다.
+        혼자 오래 막히기보다 재현 조건, 확인한 코드, 원인 가설, 시도한 방법을 정리해 적절한 시점에 질문하겠습니다.
+        빠르게 배우되, 최종 동작은 직접 책임지는 신입 개발자가 되겠습니다.
+      </p>
+    </section>
+
+    <section class="section note">
+      이 파일은 초안입니다. Lua, Node.js, Redis, PostgreSQL, MapleStory Worlds를 보유 경력처럼 쓰지 않았고,
+      PDF 출력 전에는 사진, 링크, 문장 밀도, 파일 용량을 확인해야 합니다.
+    </section>
+    <div class="doc-footer"><span>조현호 · draft cover letter source · PDF export before submission</span><span>02</span></div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>draft_portfolio_starpixie</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5d6b75;
+      --line: #d9e2e7;
+      --paper: #ffffff;
+      --soft: #eef5f4;
+      --blue: #1d6f9f;
+      --green: #23745b;
+      --red: #a63f3f;
+      --gold: #9f6b1d;
+      --dark: #15212a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      background: #e7ecef;
+      color: var(--ink);
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      padding: 15mm 16mm;
+      background: var(--paper);
+      box-shadow: 0 12px 32px rgba(23, 32, 38, 0.14);
+      position: relative;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    p, li { word-break: keep-all; }
+
+    .kicker {
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 950;
+    }
+
+    .title-tight {
+      font-size: 30px;
+      line-height: 1.18;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.35;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.75;
+      max-width: 150mm;
+    }
+
+    .footer {
+      position: absolute;
+      left: 16mm;
+      right: 16mm;
+      bottom: 9mm;
+      border-top: 1px solid var(--line);
+      padding-top: 5mm;
+      color: var(--muted);
+      font-size: 8.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 13px;
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #fff;
+      color: #354650;
+      font-size: 8.3px;
+      font-weight: 850;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 11mm;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .card.blue { border-left: 5px solid var(--blue); }
+    .card.green { border-left: 5px solid var(--green); }
+    .card.red { border-left: 5px solid var(--red); }
+    .card.gold { border-left: 5px solid var(--gold); }
+
+    .card p, .card li {
+      color: #2f3d46;
+      font-size: 9.4px;
+      line-height: 1.6;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    li { margin: 3px 0; }
+
+    .flow {
+      display: grid;
+      gap: 10px;
+      margin-top: 10mm;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .step.problem { border-left-color: var(--red); }
+    .step.constraint { border-left-color: var(--gold); }
+    .step.design { border-left-color: var(--blue); }
+    .step.implementation { border-left-color: var(--green); }
+
+    .step p, .step li {
+      color: #2f3d46;
+      font-size: 9.5px;
+      line-height: 1.65;
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 58mm;
+      border: 1px dashed #9bb0ba;
+      border-radius: 8px;
+      background: var(--soft);
+      color: #52666f;
+      text-align: center;
+      padding: 12px;
+      font-size: 9.4px;
+      line-height: 1.5;
+    }
+
+    .code {
+      margin-top: 8px;
+      border-radius: 8px;
+      padding: 10px;
+      background: var(--dark);
+      color: #e9f2f2;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 8.4px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 62mm;
+      gap: 10mm;
+      align-items: start;
+      margin-top: 10mm;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.92em;
+      background: #eef3f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <div class="kicker">Draft Portfolio</div>
+    <h1>상태 흐름과 사용성을 함께 다루는<br />신입 게임 플레이 프로그래머</h1>
+    <p class="lead">
+      조현호는 Unity/C# 기반 팀 프로젝트에서 플레이어가 직접 조작하는 시스템을 구현해 왔습니다.
+      이 초안은 스타픽시 스튜디오 [메이플스타] 지원을 위해, 프로젝트별 문제 해결 과정과 근거 파일을
+      PDF 포트폴리오 구조로 정리한 것입니다.
+    </p>
+    <div class="meta-row">
+      <span class="pill">Unity/C# gameplay</span>
+      <span class="pill">Grid inventory</span>
+      <span class="pill">Interaction systems</span>
+      <span class="pill">Photon debugging</span>
+      <span class="pill">AI-assisted workflow</span>
+    </div>
+
+    <div class="grid">
+      <article class="card red">
+        <h3>NUNBORA: Frostblind</h3>
+        <p>상점, 그리드 인벤토리, 퀵슬롯, 상자, 아이템 이동과 사망 드랍 상태 생명주기를 다룬 대표 프로젝트입니다.</p>
+      </article>
+      <article class="card green">
+        <h3>Zerosugar Rune</h3>
+        <p>기획, 레벨 디자인 및 PM 역할과 함께 IInteractable 기반 상호작용, 문/열쇠/씬 전환 흐름을 구현했습니다.</p>
+      </article>
+      <article class="card gold">
+        <h3>2D Platformer</h3>
+        <p>개인 학습 프로젝트에서 이동, 공격, FSM, UI, 스테이지 루프를 확장하며 기본기를 쌓았습니다.</p>
+      </article>
+      <article class="card blue">
+        <h3>StarPixie Fit</h3>
+        <p>MapleStory Worlds/Lua는 새 학습 영역으로 두고, 완성한 프로젝트와 상태 추적 경험을 빠른 온보딩 근거로 제시합니다.</p>
+      </article>
+    </div>
+
+    <div class="footer"><span>조현호 · roborobot17@gmail.com</span><span>01</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Project 01</div>
+    <h1>NUNBORA: Frostblind</h1>
+    <p class="lead">
+      6인 팀 프로젝트에서 인벤토리 담당으로 상점, 그리드 인벤토리, 퀵슬롯, 상자, 드래그 앤 드롭,
+      공용 아이템 조회 API를 맡았습니다. 단순 UI보다 중요한 문제는 아이템이 어느 저장소에 있고
+      어떤 이벤트에서 소비되거나 드랍되어야 하는지 일관되게 정의하는 일이었습니다.
+    </p>
+
+    <div class="two-col">
+      <div class="flow">
+        <article class="step problem">
+          <h2>문제</h2>
+          <p>상점 구매, 퀵슬롯 이동, 상자 보관, 사망 드랍이 서로 다른 UI와 컨트롤러를 지나며 상태 기준이 흩어졌습니다. 특히 여러 셀이 같은 <code>ItemInstance</code>를 참조하는 구조라 중복 카운트와 제거 기준이 중요했습니다.</p>
+        </article>
+        <article class="step constraint">
+          <h2>제약</h2>
+          <p>아이템 크기와 회전, 겹침 판정, Photon 환경의 호스트/클라이언트 권한, 라운드 전환 이벤트 순서, 구매 승인 후 배치 실패 시 환불까지 함께 고려해야 했습니다.</p>
+        </article>
+        <article class="step design">
+          <h2>설계</h2>
+          <p><code>ItemData</code>, <code>ItemInstance</code>, <code>GridInventoryModel</code>, <code>GlobalDragDropRouter</code>로 책임을 나누고, 조회는 <code>PlayerItemInventoryQuery</code>로 통일했습니다.</p>
+        </article>
+        <article class="step implementation">
+          <h2>검증 기준</h2>
+          <p>구매 성공/실패, quickslot 소비, 그리드 중복 카운트, 일반 사망 드랍과 라운드 종료 삭제가 서로 간섭하지 않는지를 나누어 확인했습니다.</p>
+        </article>
+      </div>
+      <div class="placeholder">
+        inventory_grid.png<br />
+        shop_buy_sell.png<br />
+        drag_drop_chest.gif<br /><br />
+        캡처 삽입 예정
+      </div>
+    </div>
+
+    <div class="footer"><span>NUNBORA overview</span><span>02</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">NUNBORA · Grid Inventory</div>
+    <h1>크기와 회전이 있는 아이템을<br />2차원 그리드에 배치했습니다.</h1>
+    <div class="two-col">
+      <div>
+        <div class="section-title">Implementation</div>
+        <div class="flow">
+          <article class="step implementation">
+            <h2>배치 가능 여부 검사</h2>
+            <p>아이템의 grid shape와 회전 상태를 기준으로 범위 초과와 기존 아이템과의 겹침을 사전에 확인했습니다.</p>
+          </article>
+          <article class="step implementation">
+            <h2>앵커 좌표와 다중 셀 참조</h2>
+            <p>2x2 같은 아이템은 여러 셀이 같은 인스턴스를 참조하되, 이동과 제거에는 기준 좌표를 사용하도록 정리했습니다.</p>
+          </article>
+          <article class="step implementation">
+            <h2>스택 병합과 분할</h2>
+            <p>같은 아이템끼리 겹칠 때 수량을 합산하고, 초과분은 남은 인스턴스로 처리하는 흐름을 두었습니다.</p>
+          </article>
+        </div>
+      </div>
+      <div>
+        <div class="section-title">Evidence</div>
+        <pre class="code">GridInventoryModel.cs
+GridInventoryController.cs
+GridInventoryDragHelper.cs
+GlobalDragDropRouter.cs
+PlayerItemInventoryQuery.cs</pre>
+        <div class="placeholder" style="margin-top:8px; min-height:74mm;">
+          그리드 배치/회전 GIF<br />
+          또는 코드 캡처 삽입 예정
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>Grid inventory</span><span>03</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">NUNBORA · Lifecycle Debugging</div>
+    <h1 class="title-tight">라운드 전환 후 남은 상태가<br />다음 사망 드랍을 막는 문제를 추적했습니다.</h1>
+    <div class="grid">
+      <article class="card red">
+        <h3>현상</h3>
+        <p>2라운드 첫 사망에서 아이템이 바닥에 드랍되지 않았습니다. 호스트와 참가 클라이언트 상황을 나누어 재현이 필요했습니다.</p>
+      </article>
+      <article class="card gold">
+        <h3>원인 가설</h3>
+        <p>1라운드 종료 페널티에서 사용한 사망 드랍 억제 상태가 실제 사망 리스폰 루틴을 거치지 않고 다음 라운드까지 남았습니다.</p>
+      </article>
+      <article class="card blue">
+        <h3>설계 수정</h3>
+        <p>라운드 종료 페널티는 <code>ClearAllPlayerItemsWithoutDrop</code>, 일반 사망은 <code>DropAllPlayerItemsAt</code>로 책임을 분리했습니다.</p>
+      </article>
+      <article class="card green">
+        <h3>검증</h3>
+        <p>호스트 첫 사망, 참가 클라이언트 첫 사망, 일반 사망, 라운드 종료 페널티가 서로 간섭하지 않는지 상황별로 확인했습니다.</p>
+      </article>
+    </div>
+    <div class="two-col">
+      <pre class="code">Test cases
+- Round end penalty removes inventory without drop
+- Forced spawn leaves no suppress flag
+- Host death in round 2 drops items
+- Client death in round 2 requests RPC drop
+- No duplicated dropped item instances</pre>
+      <div class="placeholder">
+        death_drop_bug_before_after.png<br />
+        전후 비교 캡처 삽입 예정
+      </div>
+    </div>
+    <div class="footer"><span>Lifecycle debugging</span><span>04</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Project 02</div>
+    <h1>Zerosugar Rune</h1>
+    <p class="lead">
+      Zerosugar Rune은 튜토리얼, 던전, 보스전으로 이어지는 5인 팀 프로젝트입니다.
+      레벨 디자인과 PM 역할을 맡으며, 상자, 열쇠, 문, 씬 전환처럼 플레이어의 진행을 이어주는
+      상호작용을 구현했습니다.
+    </p>
+
+    <div class="two-col">
+      <div class="flow">
+        <article class="step problem">
+          <h2>문제</h2>
+          <p>각 오브젝트가 제각각 입력을 처리하면 잠금 조건과 UI 안내, 씬 전환 흐름이 쉽게 어긋났습니다. 한 오브젝트에 문 열기와 씬 전환이 함께 붙는 상황도 고려해야 했습니다.</p>
+        </article>
+        <article class="step design">
+          <h2>설계</h2>
+          <p><code>IInteractable</code>로 상호작용 대상을 묶고, <code>Physics.OverlapSphere</code>로 범위 안 후보를 찾은 뒤 가장 가까운 대상만 실행했습니다. 전환 조건은 <code>ICondition</code> 계열로 분리했습니다.</p>
+        </article>
+        <article class="step implementation">
+          <h2>구현</h2>
+          <ul>
+            <li>상자, 문, 레버를 같은 입력 흐름에서 처리</li>
+            <li>열쇠 조건과 상태 조건을 분리</li>
+            <li>전환 중 <code>PlayerInput</code>과 Cinemachine 입력 차단으로 중복 상호작용 방지</li>
+          </ul>
+        </article>
+      </div>
+      <div class="placeholder">
+        stage_map.png<br />
+        interaction_chest.gif<br />
+        door_scene_transition.gif<br /><br />
+        캡처 삽입 예정
+      </div>
+    </div>
+
+    <pre class="code">IInteractable.cs
+PlayerInteraction.cs
+TreasureChest.cs
+LockedDoor.cs
+SceneTransitionInteraction.cs
+KeyCondition.cs / BoolCondition.cs
+PlayerStatsManager.cs</pre>
+    <div class="footer"><span>Zerosugar Rune</span><span>05</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Project 03</div>
+    <h1>2D Platformer</h1>
+    <p class="lead">
+      개인 학습 프로젝트에서는 작은 규모 안에서 이동, 공격, 피격, UI, 스테이지 루프를 분리해 구현했습니다.
+      대표 프로젝트보다 비중은 작지만, 이후 팀 프로젝트에서 상태 흐름과 책임 분리를 설명하는 출발점으로 사용합니다.
+    </p>
+
+    <div class="grid">
+      <article class="card blue">
+        <h3>상태 흐름</h3>
+        <p>Idle, Move, Jump, Fall 흐름을 기준으로 플레이어 움직임을 분리하고, 발 raycast로 착지 상태를 확인했습니다.</p>
+      </article>
+      <article class="card green">
+        <h3>공격 구조</h3>
+        <p><code>PlayerAttack</code>은 공격 유효 구간에만 <code>Physics2D.CircleCastAll</code>을 돌리고, 이미 맞은 대상을 기록해 중복 피격을 막았습니다.</p>
+      </article>
+      <article class="card gold">
+        <h3>이벤트 연결</h3>
+        <p><code>PlayerEvents</code>, <code>EnemyEvents</code>로 UI, 사운드, 피격 반응 연결 지점을 분리했습니다.</p>
+      </article>
+      <article class="card red">
+        <h3>게임 루프</h3>
+        <p>스테이지 진행, 사망, 재시작, 클리어 흐름을 완성 기준으로 삼았습니다.</p>
+      </article>
+    </div>
+
+    <div class="two-col">
+      <pre class="code">PlayerController.cs
+PlayerAttack.cs
+WeaponController.cs
+WeaponData.cs
+PlayerEvents.cs
+GameManager.cs
+UIManager.cs</pre>
+      <div class="placeholder">
+        attack_fsm.gif<br />
+        stage_clear_loop.gif<br />
+        캡처 삽입 예정
+      </div>
+    </div>
+
+    <div class="footer"><span>2D Platformer</span><span>06</span></div>
+  </section>
+
+  <section class="page">
+    <div class="kicker">Closing</div>
+    <h1>새 플랫폼은 빠르게 배우고,<br />검증 가능한 결과로 증명하겠습니다.</h1>
+    <div class="grid">
+      <article class="card blue">
+        <h3>MapleStory Worlds / Lua</h3>
+        <p>실무 경험으로 쓰지 않고, 입사 후 빠르게 익혀야 할 새 플랫폼으로 명확히 둡니다. 대신 Unity/C# 프로젝트를 완성한 경험을 전환 근거로 둡니다.</p>
+      </article>
+      <article class="card green">
+        <h3>Client Gameplay</h3>
+        <p>Unity/C#에서 쌓은 플레이어 행동, UI 상태, 아이템 흐름 구현 경험을 클라이언트 콘텐츠 구현의 기반으로 삼습니다.</p>
+      </article>
+      <article class="card gold">
+        <h3>User Feedback Loop</h3>
+        <p>PlayXpo에서 목표 안내, UI, 튜토리얼 문구를 실제 관람객 반응에 맞춰 다시 확인하고 수정한 경험을 연결합니다.</p>
+      </article>
+      <article class="card red">
+        <h3>AI Pair Programming</h3>
+        <p>AI는 계획, diff, 테스트 조건 보조에 활용하고, 호출 순서와 데이터 흐름의 최종 판단과 검증은 직접 책임집니다.</p>
+      </article>
+    </div>
+
+    <div class="flow">
+      <article class="step">
+        <h2>다음 보강 작업</h2>
+        <ul>
+          <li>NUNBORA 인벤토리/상점/사망 드랍 전후 캡처 추가</li>
+          <li>Zerosugar Rune 상자/문/씬 전환 GIF 추가</li>
+          <li>2D Platformer 공격/FSM GIF 추가</li>
+          <li>PDF 출력 후 50MB 이하 용량 확인</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="footer"><span>조현호 · github.com/chohyeonho · chohyeonho.github.io/portfolio/</span><span>07</span></div>
+  </section>
+</body>
+</html>

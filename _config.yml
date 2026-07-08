@@ -21,6 +21,12 @@ exclude:
 - Gemfile.lock
 - alembic-jekyll-theme.gemspec
 - .jekyll-cache
+- plans
+- reference
+- evidence
+- pdfs
+- past projects
+- profile
 
 # 2. Installed Gems
 plugins:
@@ -58,16 +64,16 @@ sass:
   style: compressed # Style compression
 permalink: pretty  # Permalink style (/YYYY/MM/DD/page-name/)
 excerpt_separator: <!-- more --> # Marks end of excerpt in posts
-timezone: Europe/London # Timezone for blog posts and alike
+timezone: Asia/Seoul # Timezone for blog posts and alike
 
 # 5. Collections
 collections:
   posts:
     title: Posts # Needed for Siteleaf
     output: true
-    description: "My thoughts and ideas" # The post list page content
+    description: "Project notes and essays" # The post list page content
     feature_text: |
-      Welcome to the blog
+      Project notes
     feature_image: "https://picsum.photos/2560/600?image=866"
 
 # 6. Jekyll collections settings
@@ -92,14 +98,14 @@ defaults:
 
 # 7. Site settings
 encoding: utf-8 # Make sure the encoding is right
-lang: en-GB # Set the site language
-title: "ChohyeonhoEureka" # Site name or title, also used in jekyll-seo-tag
+lang: ko-KR # Set the site language
+title: "조현호 | Gameplay Programmer Portfolio" # Site name or title, also used in jekyll-seo-tag
 logo: "/assets/logos/logo.svg" # Site logo, also used in jekyll-seo-tag
-description: "eureka project jekyll website" # Site description and default description, also used in jekyll-seo-tag
-url: "https://alembic.darn.es" # Site url, also used in jekyll-seo-tag
+description: "상태 흐름과 사용성을 함께 다루는 신입 게임 플레이 프로그래머 조현호의 포트폴리오" # Site description and default description, also used in jekyll-seo-tag
+url: "https://chohyeonho.github.io" # Site url, also used in jekyll-seo-tag
 baseurl: ""
 repo: "https://github.com/chohyeonho/chohyeonho.github.io"
-email: "chohyeno@kookmin.ac.kr"
+email: "roborobot17@gmail.com"
 disqus: "chohyenoeureka" # Blog post comments, uncomment the option and set the site ID from your Disqus account
 # date_format: "%-d %B %Y" # Blog post date formatting using placeholder formatting
 google_analytics: "G-QHV9JP49ZX"
@@ -121,25 +127,22 @@ favicons: # Favicons are also used in the manifest file. Syntax is 'size: path'
 
 # 9. Site navigation
 navigation_header:
-- title: Home
+- title: Portfolio
   url: /
-#- title: Elements
-#  url: /elements/
-- title: Blog
-  url: /blog/
-- title: Categories
-  url: /categories/
-- title: Search
-  url: /search/
-#- title: Fork Alembic
-#  url: https://github.com/daviddarnes/alembic
+- title: NUNBORA
+  url: /portfolio/nunbora/
+- title: Zerosugar Rune
+  url: /portfolio/zerosugar-rune/
+- title: 2D Platformer
+  url: /portfolio/2d-platformer/
+- title: GitHub
+  url: https://github.com/chohyeonho
 
 navigation_footer:
-- title: Created by Hyeonho Cho
-  url: https://www.acmicpc.net/user/roborobot17
+- title: 조현호 Portfolio
+  url: /
 
 social_links: # Appears in sidebar. Set the urls then uncomment and comment out as desired
-  Twitter: https://twitter.com/XEIdaG7e4fcKGwx
   LinkedIn: https://www.linkedin.com/in/chohyeno/
   GitHub: https://github.com/chohyeonho
   link: https://www.acmicpc.net/user/roborobot17

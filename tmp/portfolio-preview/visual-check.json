@@ -1,0 +1,122 @@
+[
+  {
+    "page": "home",
+    "viewport": "desktop",
+    "screenshot": "tmp/portfolio-preview/screenshots/home-desktop.png",
+    "title": "조현호 | Gameplay Programmer Portfolio",
+    "bodyTextLength": 1949,
+    "hasCapturePlaceholder": false,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 2490
+  },
+  {
+    "page": "home",
+    "viewport": "mobile",
+    "screenshot": "tmp/portfolio-preview/screenshots/home-mobile.png",
+    "title": "조현호 | Gameplay Programmer Portfolio",
+    "bodyTextLength": 1949,
+    "hasCapturePlaceholder": false,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 4364
+  },
+  {
+    "page": "portfolio",
+    "viewport": "desktop",
+    "screenshot": "tmp/portfolio-preview/screenshots/portfolio-desktop.png",
+    "title": "Portfolio",
+    "bodyTextLength": 1949,
+    "hasCapturePlaceholder": false,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 2490
+  },
+  {
+    "page": "portfolio",
+    "viewport": "mobile",
+    "screenshot": "tmp/portfolio-preview/screenshots/portfolio-mobile.png",
+    "title": "Portfolio",
+    "bodyTextLength": 1949,
+    "hasCapturePlaceholder": false,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 4364
+  },
+  {
+    "page": "nunbora",
+    "viewport": "desktop",
+    "screenshot": "tmp/portfolio-preview/screenshots/nunbora-desktop.png",
+    "title": "NUNBORA: Frostblind",
+    "bodyTextLength": 4666,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 4169
+  },
+  {
+    "page": "nunbora",
+    "viewport": "mobile",
+    "screenshot": "tmp/portfolio-preview/screenshots/nunbora-mobile.png",
+    "title": "NUNBORA: Frostblind",
+    "bodyTextLength": 4666,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 5885
+  },
+  {
+    "page": "zerosugar-rune",
+    "viewport": "desktop",
+    "screenshot": "tmp/portfolio-preview/screenshots/zerosugar-rune-desktop.png",
+    "title": "Zerosugar Rune",
+    "bodyTextLength": 3305,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 3302
+  },
+  {
+    "page": "zerosugar-rune",
+    "viewport": "mobile",
+    "screenshot": "tmp/portfolio-preview/screenshots/zerosugar-rune-mobile.png",
+    "title": "Zerosugar Rune",
+    "bodyTextLength": 3305,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 4275
+  },
+  {
+    "page": "2d-platformer",
+    "viewport": "desktop",
+    "screenshot": "tmp/portfolio-preview/screenshots/2d-platformer-desktop.png",
+    "title": "2D Platformer",
+    "bodyTextLength": 2716,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 2830
+  },
+  {
+    "page": "2d-platformer",
+    "viewport": "mobile",
+    "screenshot": "tmp/portfolio-preview/screenshots/2d-platformer-mobile.png",
+    "title": "2D Platformer",
+    "bodyTextLength": 2716,
+    "hasCapturePlaceholder": true,
+    "unresolvedLiquid": false,
+    "brokenImages": 0,
+    "textOverflow": [],
+    "bodyHeight": 4164
+  }
+]

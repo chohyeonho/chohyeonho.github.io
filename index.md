@@ -1,10 +1,7 @@
 ---
-title: About Me
-feature_text: |
-  ## 조현호
-  KMU CS 21
-feature_image: "https://picsum.photos/1300/400?image=989"
-excerpt: "국민대학교 소프트웨어학부 재학 중인 조현호입니다."
+layout: portfolio
+title: "조현호 | Gameplay Programmer Portfolio"
+description: "상태 흐름과 사용성을 함께 다루는 신입 게임 플레이 프로그래머 조현호의 포트폴리오"
 ---
 
-국민대학교 소프트웨어학부 재학 중인 조현호입니다.
+{% include portfolio-home-content.html %}

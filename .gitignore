@@ -3,3 +3,6 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+
+# Local reference/source material. Keep this on disk, but never publish it.
+past projects/
